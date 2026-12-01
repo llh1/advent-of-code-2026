@@ -13,7 +13,7 @@ def find_3_most_common(ids):
         else:
             occurrences[id] = 1
 
-    top3 = dict(sorted(occurrences.items(), key=lambda kv: kv[1], reverse=True))
+    top3 = dict(sorted(occurrences.items(), key=lambda kv: kv[1], reverse=False))
     top3Int = list(map(int, top3.keys()))
     return [top3Int[0], top3Int[1], top3Int[2]]
 
