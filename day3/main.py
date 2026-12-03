@@ -14,11 +14,9 @@ def find_squares(input, i, j):
 
 def main():
     input = load_input()
-    row_count = len(input)
-    column_count = len(input[0])
     squares_number = 0
-    for i in range(row_count):
-        for j in range(column_count):
+    for i in range(len(input)):
+        for j in range(len(input[0])):
             if input[i][j] == '#':
                 squares_number += find_squares(input, i, j)
 
