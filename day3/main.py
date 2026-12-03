@@ -8,8 +8,10 @@ def load_input():
 def find_squares(input, i, j):
     total = 0
     for n in range(1, min(len(input) - i, len(input[0]) - j)):
-        if (input[i][j+n] == '#' and input[i+n][j] == '#' and input[i+n][j+n] == '#'):
-            total += 1
+        for r in range(0, len(input)):
+            if (i+r+n < len(input) and j-r>=0 and input[i+r][j+n] == '#' and input[i+n][j-r] == '#' and input[i+n+r][j+n-r] == '#'):
+                total += 1
+            
     return total
 
 def main():
