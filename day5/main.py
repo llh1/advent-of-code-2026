@@ -23,20 +23,22 @@ def operate(display, op):
     else:
         raise NotImplementedError("Unknown op")
 
-def start_microwave(ops, display):
-    return reduce(lambda acc, op: operate(acc, op), ops, display)
-
+def generate_instructions(ops):
+    numbers = set()
+    stack = [0]
+    while(len(stack) > 0):
+        display = stack.pop()
+        for op in ops:
+            res = operate(display, op)
+            if (len(str(res)) <= 4 and res not in numbers):
+                stack.append(res)
+                numbers.add(res)
+    
+    return numbers
+            
 def main():
     input = load_input()
-    numbers = set()
-
-    for op0 in input:
-        numbers.add(start_microwave([op0], 0))
-        for op1 in input:
-            numbers.add(start_microwave([op0, op1], 0))
-            for op2 in input:
-                numbers.add(start_microwave([op0, op1, op2], 0))
-
+    numbers = generate_instructions(input)
     print(reduce(lambda acc, n: acc+n, numbers, 0))
 
 if __name__ == "__main__":
