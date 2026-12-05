@@ -2,7 +2,7 @@ from functools import reduce
 
 def load_input():
     with open("input.txt") as f:
-        return f.read().split("\n")
+        return "".join(f.read().split("\n"))
 
 def can_print_barcode(barcode, instructions_number):
     seq = [None] * instructions_number
@@ -24,12 +24,13 @@ def get_shortest_sequence_instruction(barcode):
 
 def main():
     input = load_input()
-    total = reduce(
-        lambda acc, barcode: acc + get_shortest_sequence_instruction(barcode),
-        input,
-        0
-    )
-    print(total)
+    print(get_shortest_sequence_instruction(input))
+    # total = reduce(
+    #     lambda acc, barcode: acc + get_shortest_sequence_instruction(barcode),
+    #     input,
+    #     0
+    # )
+    # print(total)
     
 if __name__ == "__main__":
     main()
