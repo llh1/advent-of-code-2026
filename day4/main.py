@@ -22,15 +22,21 @@ def get_shortest_sequence_instruction(barcode):
 
     return len(barcode)
 
+def part1(input):
+    total = reduce(
+        lambda acc, barcode: acc + get_shortest_sequence_instruction(barcode),
+        input,
+        0
+    )
+    print(total)
+
+def part2(input):
+    print(get_shortest_sequence_instruction(input))
+
 def main():
     input = load_input()
-    print(get_shortest_sequence_instruction(input))
-    # total = reduce(
-    #     lambda acc, barcode: acc + get_shortest_sequence_instruction(barcode),
-    #     input,
-    #     0
-    # )
-    # print(total)
+    part1(input)
+    part2(input)
     
 if __name__ == "__main__":
     main()
